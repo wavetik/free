@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gur &amp; Ghee — demo website by Wavetik</title>
+<meta name="description" content="A demo website for a fictional Jaipur mithai shop, built by Wavetik to show what a modern small-business website can feel like. Free to copy (MIT).">
+<meta name="theme-color" content="#2b1a12">
+<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url("fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --cream:#fbf3e4; --cream2:#f5e7cf; --brown:#2b1a12; --brown2:#4a2c1d;
+  --saffron:#e8891c; --saffron2:#f6a63c; --pista:#8fae5d; --rose:#c2416b;
+  --gold:#d8a73c; --ink-soft:#6b5446;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--brown);font-family:"Inter",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.serif{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+
+/* honesty ribbon */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--brown);color:var(--cream);font-size:11px;letter-spacing:.04em;text-align:center;padding:5px 10px}
+.ribbon a{color:var(--saffron2);text-decoration:none;font-weight:600}
+
+/* nav */
+.nav{position:fixed;top:26px;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.brand{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.brand b{color:var(--saffron);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--brown);color:var(--cream);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;text-decoration:none;transition:transform .25s ease}
+.pill:hover{transform:translateY(-2px)}
+.nav-bg{position:absolute;inset:0;background:rgba(251,243,228,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;z-index:-1}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:140px 22px 60px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero>:not(.float){position:relative;z-index:2}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:18px}
+.h1{font-size:clamp(58px,17vw,150px);line-height:.92;font-weight:500;letter-spacing:-.03em}
+.h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.h1 .w>span{display:inline-block;will-change:transform}
+.h1 em{font-style:italic;color:var(--saffron);font-weight:500}
+.sub{max-width:380px;margin-top:22px;font-size:16px;color:var(--ink-soft)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:#1f8f4e;color:#fff;border-radius:999px;padding:15px 22px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 24px rgba(31,143,78,.3);will-change:transform}
+.cta svg{width:18px;height:18px}
+.float{position:absolute;will-change:transform;pointer-events:none}
+
+/* sweets drawn with css */
+.laddoo{border-radius:50%;
+  background:
+   radial-gradient(circle at 34% 28%,rgba(255,255,255,.6) 0 5%,transparent 16%),
+   radial-gradient(circle,#ffc061 0 1.4px,transparent 1.9px) 0 0/8px 8px,
+   radial-gradient(circle,#c4630a 0 1.2px,transparent 1.7px) 4px 4px/8px 8px,
+   radial-gradient(circle at 40% 35%,#ffb347,#e57f14 55%,#9c4604 100%);
+  box-shadow:inset -12px -16px 26px rgba(110,45,0,.45),0 22px 34px rgba(90,40,10,.22)}
+.katli{transform-origin:center;border-radius:6px;
+  background:linear-gradient(135deg,#f7f3ec 0%,#dcd5c8 38%,#ffffff 50%,#d2cbbd 62%,#efe8dc 100%);
+  background-size:220% 220%;box-shadow:0 14px 22px rgba(60,40,20,.18),inset 0 0 0 1px rgba(255,255,255,.7)}
+.pista-chip{position:absolute;width:10px;height:4px;border-radius:3px;background:var(--pista)}
+
+/* marquee */
+.marquee{background:var(--brown);color:var(--cream);padding:18px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-block;will-change:transform;font-size:28px}
+.marquee .track span{margin:0 18px}
+.marquee .dot{color:var(--saffron)}
+
+/* jalebi */
+.jalebi{position:relative;height:220vh}
+.jalebi .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 22px 40px;text-align:center;background:radial-gradient(circle at 50% 45%,#fff6e6 0,#f8e4c2 70%)}
+.jalebi svg{width:min(78vw,420px);height:auto;overflow:visible}
+.jalebi h2{font-size:clamp(40px,11vw,84px);line-height:1;font-weight:500;letter-spacing:-.02em;margin-top:18px}
+.jalebi p{color:var(--ink-soft);margin-top:10px;max-width:340px}
+.clock{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.08em;background:var(--brown);color:var(--cream);padding:6px 12px;border-radius:999px}
+
+/* stacking menu cards */
+.menu{padding:80px 18px 40px}
+.menu .head{padding:0 4px 26px}
+.menu h2{font-size:clamp(40px,11vw,84px);line-height:1;font-weight:500;letter-spacing:-.02em}
+.menu .head p{color:var(--ink-soft);margin-top:10px}
+.card{position:sticky;top:96px;height:70vh;min-height:430px;max-height:640px;margin-bottom:22px;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform-origin:center top;will-change:transform;box-shadow:0 -8px 30px rgba(43,26,18,.12)}
+.card .tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.card h3{font-size:clamp(38px,10vw,72px);line-height:.95;font-weight:500;letter-spacing:-.02em}
+.card .row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.card .price{font-size:15px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.card .art{position:absolute;right:-10px;top:50%;transform:translateY(-50%);width:62%;aspect-ratio:1;pointer-events:none}
+.c1{background:#f3d9b0;color:var(--brown)}
+.c2{background:#2b1a12;color:var(--cream)}
+.c3{background:#e9c46a;color:#3a2410}
+.c4{background:#7a2e3f;color:#fdeee7}
+.ghewar{border-radius:50%;
+  background:
+   radial-gradient(circle,#fff3c4 0 2px,transparent 2.6px) 0 0/12px 12px,
+   repeating-conic-gradient(from 0deg,#e4a640 0 6deg,#c98522 6deg 12deg),
+   #d99a33;
+  box-shadow:inset 0 0 0 10px #c07b1e,inset 0 0 40px rgba(110,60,0,.6),0 24px 36px rgba(0,0,0,.25)}
+.rasgulla{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f4efe6 45%,#d9cfbf 100%);box-shadow:inset -8px -10px 18px rgba(120,100,70,.25),0 12px 18px rgba(0,0,0,.18)}
+
+/* horizontal festive boxes */
+.boxes{position:relative;height:300vh;background:var(--brown);color:var(--cream)}
+.boxes .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.boxes .title{padding:0 22px 26px}
+.boxes h2{font-size:clamp(40px,11vw,84px);line-height:1;font-weight:500;letter-spacing:-.02em}
+.boxes .title p{opacity:.75;margin-top:8px}
+.strip{display:flex;gap:18px;padding:0 22px;will-change:transform}
+.box{flex:0 0 72vw;max-width:360px;border-radius:26px;padding:22px;background:#3a2419;display:flex;flex-direction:column;gap:14px}
+.box .gift{position:relative;height:210px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.giftbox{position:relative;width:150px;height:110px;border-radius:8px;margin-top:30px}
+.giftbox .lid{position:absolute;left:-10px;right:-10px;top:-26px;height:30px;border-radius:7px}
+.giftbox .rib-v{position:absolute;top:-26px;bottom:0;left:50%;width:18px;transform:translateX(-50%)}
+.giftbox .rib-h{position:absolute;left:0;right:0;top:44%;height:16px}
+.giftbox .bow{position:absolute;top:-50px;left:50%;width:70px;height:34px;transform:translateX(-50%)}
+.giftbox .bow:before,.giftbox .bow:after{content:"";position:absolute;top:4px;width:30px;height:26px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:7px solid currentColor}
+.giftbox .bow:before{left:0;transform:rotate(-20deg)}
+.giftbox .bow:after{right:0;transform:rotate(20deg)}
+.box h3{font-size:30px;font-weight:500}
+.box p{opacity:.75;font-size:14px}
+.box .price{align-self:flex-start;font-weight:700;font-size:14px;border:1.5px solid rgba(251,243,228,.5);border-radius:999px;padding:7px 12px}
+
+/* steps */
+.steps{padding:90px 22px 60px}
+.steps h2{font-size:clamp(40px,11vw,84px);line-height:1;font-weight:500;letter-spacing:-.02em;margin-bottom:30px}
+.step{position:relative;display:flex;gap:16px;padding:0 0 30px 0}
+.step .num{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--cream2);color:var(--brown);position:relative;z-index:1}
+.step.on .num{background:var(--saffron);color:#fff}
+.step h3{font-size:20px;margin-top:9px}
+.step p{color:var(--ink-soft);font-size:15px}
+.rail{position:absolute;left:22px;top:46px;width:2px;bottom:0;background:var(--cream2)}
+.rail i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--saffron)}
+
+/* final */
+.final{padding:90px 22px 120px;text-align:center;background:linear-gradient(#fbf3e4,#f6dcb0)}
+.final h2{font-size:clamp(54px,15vw,130px);line-height:.92;font-weight:500;letter-spacing:-.03em}
+.final h2 em{color:var(--saffron)}
+.final p{color:var(--ink-soft);margin:16px auto 0;max-width:340px}
+.footer{background:var(--brown);color:var(--cream);padding:36px 22px 46px;font-size:14px}
+.footer p{opacity:.85;margin-bottom:10px}
+.footer a{color:var(--saffron2)}
+
+@media (min-width:900px){
+  .hero{padding:160px 8vw 80px}
+  .menu{padding:110px 8vw 60px}
+  .card{height:60vh}
+  .box{flex-basis:340px}
+  .steps,.final{padding-left:8vw;padding-right:8vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .float,.track,.strip,.card{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Demo website by <a href="https://www.instagram.com/official.wavetik/">Wavetik</a> · fictional brand · free to copy</div>
+
+<header class="nav" id="nav"><div class="nav-bg" id="navbg"></div>
+  <div class="brand serif">Gur <b>&amp;</b> Ghee</div>
+  <a class="pill" href="#order">Order now</a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="eyebrow">Jaipur · haath se bani mithai</div>
+  <h1 class="h1 serif" id="h1"><span class="w"><span>Har</span></span> <span class="w"><span>bite</span></span> <span class="w"><span>mein</span></span><br><span class="w"><span><em>Jaipur.</em></span></span></h1>
+  <p class="sub">Desi ghee, fresh har subah. Aaj order karo, aaj ghar pe.</p>
+  <a class="cta" id="cta" href="#order"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5ZM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>WhatsApp pe order</a>
+
+  <div class="float laddoo" data-f="l1" style="width:150px;height:150px;right:-40px;top:96px"></div>
+  <div class="float laddoo" data-f="l2" style="width:86px;height:86px;right:26px;bottom:70px"></div>
+  <div class="float laddoo" data-f="l3" style="width:110px;height:110px;left:-30px;bottom:60px"></div>
+  <div class="float katli" data-f="k1" style="width:58px;height:58px;right:150px;bottom:60px"></div>
+  <div class="float katli" data-f="k2" style="width:44px;height:44px;left:52%;top:118px"></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track serif" id="track"></div></div>
+
+<section class="jalebi" id="jalebi">
+  <div class="pin">
+    <svg id="jsvg" viewBox="-160 -160 320 320" aria-hidden="true">
+      <path id="jshadow" fill="none" stroke="rgba(120,50,0,.18)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" transform="translate(6,10)"/>
+      <path id="jpath" fill="none" stroke="#ef8a14" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="jshine" fill="none" stroke="rgba(255,226,160,.85)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-3,-4)"/>
+    </svg>
+    <h2 class="serif">Jalebi, <em style="color:var(--saffron)">live</em> banti hai.</h2>
+    <p>Har subah garam, kurkuri, chashni mein doobi. Pehli batch 7 baje.</p>
+    <span class="clock" id="clock">07:00 AM · fresh batch</span>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="head"><h2 class="serif">Aaj ka menu</h2><p>Chaar cheezein jo log baar baar mangwate hain.</p></div>
+
+  <article class="card c1" data-card>
+    <div><div class="tag">Bestseller</div><h3 class="serif">Motichoor<br>Laddoo</h3></div>
+    <div class="art" id="art1"></div>
+    <div class="row"><p>Boondi itni chhoti ki munh mein ghul jaaye.</p><span class="price">₹520 / kg</span></div>
+  </article>
+
+  <article class="card c2" data-card>
+    <div><div class="tag">Chandi ka vark</div><h3 class="serif">Kaju<br>Katli</h3></div>
+    <div class="art" id="art2"></div>
+    <div class="row"><p>Patli, chikni, bilkul barabar kati hui.</p><span class="price">₹1,100 / kg</span></div>
+  </article>
+
+  <article class="card c3" data-card>
+    <div><div class="tag">Jaipur special</div><h3 class="serif">Malai<br>Ghewar</h3></div>
+    <div class="art"><div class="ghewar" id="ghewar" style="width:100%;height:100%"></div></div>
+    <div class="row"><p>Jaali wala ghewar, upar rabdi aur pista.</p><span class="price">₹90 / piece</span></div>
+  </article>
+
+  <article class="card c4" data-card>
+    <div><div class="tag">Thanda thanda</div><h3 class="serif">Rasgulla</h3></div>
+    <div class="art" id="art4"></div>
+    <div class="row"><p>Spongy, halki chashni, 12 ka dabba.</p><span class="price">₹360 / box</span></div>
+  </article>
+</section>
+
+<section class="boxes" id="boxes">
+  <div class="pin">
+    <div class="title"><h2 class="serif">Tyohaar ke dabbe</h2><p>Swipe karo. Gift karo.</p></div>
+    <div class="strip" id="strip">
+      <div class="box"><div class="gift" style="background:#5a1e2b"><div class="giftbox" style="background:#7a2e3f;color:#d8a73c"><div class="lid" style="background:#8d3a4d"></div><div class="rib-v" style="background:#d8a73c"></div><div class="rib-h" style="background:#d8a73c"></div><div class="bow"></div></div></div><h3 class="serif">Diwali box</h3><p>Kaju katli, motichoor, dry fruit barfi.</p><span class="price">₹1,499</span></div>
+      <div class="box"><div class="gift" style="background:#8a4a12"><div class="giftbox" style="background:#e8891c;color:#c2416b"><div class="lid" style="background:#f19b33"></div><div class="rib-v" style="background:#c2416b"></div><div class="rib-h" style="background:#c2416b"></div><div class="bow"></div></div></div><h3 class="serif">Rakhi box</h3><p>Rakhi + 500 g mithai, bhai ke ghar tak.</p><span class="price">₹799</span></div>
+      <div class="box"><div class="gift" style="background:#6e5410"><div class="giftbox" style="background:#d8a73c;color:#7a2e3f"><div class="lid" style="background:#e5b955"></div><div class="rib-v" style="background:#7a2e3f"></div><div class="rib-h" style="background:#7a2e3f"></div><div class="bow"></div></div></div><h3 class="serif">Shaadi box</h3><p>100 dabbe se upar, naam print karke.</p><span class="price">₹249 / box</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <h2 class="serif">Order kaise karein?</h2>
+  <div style="position:relative">
+    <div class="rail"><i id="rail"></i></div>
+    <div class="step" data-step><div class="num">1</div><div><h3>Mithai chuno</h3><p>Menu dekho, kitna chahiye likho.</p></div></div>
+    <div class="step" data-step><div class="num">2</div><div><h3>WhatsApp karo</h3><p>Ek tap. Order aur address seedha dukaan ke phone pe.</p></div></div>
+    <div class="step" data-step><div class="num">3</div><div><h3>Ghar pe delivery</h3><p>UPI se pay karo, mithai ghar pe.</p></div></div>
+  </div>
+</section>
+
+<section class="final" id="order">
+  <h2 class="serif">Mithai<br><em>mangao.</em></h2>
+  <p>Demo site hai, isliye button kahin nahi jaata. Asli website mein yahan dukaan ka WhatsApp number hota.</p>
+  <a class="cta" id="cta2" href="#order" onclick="return false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5Z"/></svg>WhatsApp pe order</a>
+</section>
+</main>
+
+<footer class="footer">
+  <p><b>Ye ek demo website hai.</b> "Gur &amp; Ghee" fictional brand hai; prices sirf example hain.</p>
+  <p>Banayi hai <a href="https://www.instagram.com/official.wavetik/">Wavetik</a> ne, ye dikhane ke liye ki chhoti dukaan ki website bhi premium lag sakti hai. Code free hai (MIT): <a href="https://github.com/wavetik/free">github.com/wavetik/free</a></p>
+  <p>Website banwane se pehle: <a href="website-brief.pdf">free Website Brief PDF</a></p>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Time: real clock, or a frozen clock set by the recorder (window.__t).
+  const T0 = performance.now();
+  const now = () => (window.__t != null ? window.__t : (performance.now() - T0) / 1000);
+
+  // ---- smooth wheel scrolling (desktop only; touch keeps native scroll) ----
+  let target = scrollY, current = scrollY, wheeling = false;
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  if (!coarse && !reduce) {
+    addEventListener("wheel", e => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      if (!wheeling) { target = current = scrollY; }
+      wheeling = true;
+      target = clamp(target + e.deltaY, 0, document.documentElement.scrollHeight - innerHeight);
+    }, { passive: false });
+    addEventListener("scroll", () => { if (!wheeling) target = current = scrollY; }, { passive: true });
+  }
+
+  // ---- build static bits ----
+  const track = $("#track");
+  const words = ["Motichoor", "Kaju Katli", "Ghewar", "Jalebi", "Rasgulla", "Rabdi", "Barfi"];
+  track.innerHTML = Array(4).fill(words.map(w => `<span>${w}</span><span class="dot">✦</span>`).join("")).join("");
+
+  // jalebi spiral: two overlapping loops of an Archimedean spiral
+  function jalebiPath() {
+    const pts = [];
+    const turns = 3.2, steps = 420;
+    for (let i = 0; i <= steps; i++) {
+      const p = i / steps, a = p * turns * Math.PI * 2;
+      const r = 14 + 118 * p;
+      const wob = 1 + 0.05 * Math.sin(a * 3.0);
+      pts.push([Math.cos(a) * r * wob, Math.sin(a) * r * wob * 0.92]);
+    }
+    // tail loops back across the spiral, like a real jalebi
+    for (let i = 1; i <= 80; i++) {
+      const p = i / 80, a = turns * Math.PI * 2 + p * Math.PI * 1.25;
+      const r = 132 - 40 * p;
+      pts.push([Math.cos(a) * r - 18 * p, Math.sin(a) * r * 0.92 + 10 * p]);
+    }
+    return "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+  }
+  const d = jalebiPath();
+  ["#jpath", "#jshine", "#jshadow"].forEach(id => $(id).setAttribute("d", d));
+  const jp = $("#jpath"), js = $("#jshine"), jsh = $("#jshadow");
+  const JL = jp.getTotalLength();
+  [jp, js, jsh].forEach(p => { p.style.strokeDasharray = JL; p.style.strokeDashoffset = JL; });
+
+  // card art
+  const laddooPile = n => {
+    const pos = [[18, 46, 38], [52, 46, 38], [35, 18, 38], [2, 72, 30], [68, 72, 30]];
+    return pos.slice(0, n).map(([x, y, s]) => `<div class="laddoo" style="position:absolute;left:${x}%;top:${y}%;width:${s}%;height:${s}%"></div>`).join("");
+  };
+  $("#art1").innerHTML = laddooPile(5);
+  let k = "";
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    k += `<div class="katli" data-sheen style="position:absolute;left:${14 + c * 26 + (r % 2) * 13}%;top:${14 + r * 24}%;width:22%;height:22%;transform:rotate(45deg)"></div>`;
+  }
+  $("#art2").innerHTML = k;
+  let chips = "";
+  for (let i = 0; i < 14; i++) {
+    const a = i * 2.39, rr = 18 + (i * 37) % 26;
+    chips += `<span class="pista-chip" style="left:${50 + Math.cos(a) * rr}%;top:${50 + Math.sin(a) * rr}%;transform:rotate(${(i * 53) % 180}deg)"></span>`;
+  }
+  $("#ghewar").innerHTML = chips;
+  $("#art4").innerHTML = [[20, 40, 34], [52, 38, 34], [36, 14, 32], [36, 60, 30]].map(([x, y, s]) =>
+    `<div class="rasgulla" style="position:absolute;left:${x}%;top:${y}%;width:${s}%;height:${s}%"></div>`).join("");
+
+  const floats = $$(".float");
+  const fparams = { l1: [0.18, 0, 1.0, 9], l2: [0.32, 1.3, 1.2, 14], l3: [-0.12, 2.1, 0.9, 7], k1: [0.24, 0.6, 1.4, 25], k2: [0.4, 2.7, 1.1, 40] };
+  const h1spans = $$("#h1 .w>span");
+  const cards = $$("[data-card]");
+  const sheens = $$("[data-sheen]");
+  const steps = $$("[data-step]");
+  const strip = $("#strip"), boxes = $("#boxes"), jal = $("#jalebi"), rail = $("#rail");
+  const navbg = $("#navbg"), clock = $("#clock"), cta = $("#cta");
+
+  // progress of an element through the viewport while pinned (0..1)
+  const pinProgress = el => {
+    const r = el.getBoundingClientRect();
+    return clamp(-r.top / (r.height - innerHeight), 0, 1);
+  };
+
+  function render() {
+    const t = now();
+    const y = scrollY;
+
+    // hero headline: words rise in on load
+    h1spans.forEach((s, i) => {
+      const p = reduce ? 1 : ease(clamp((t - 0.15 - i * 0.12) / 0.7, 0, 1));
+      s.style.transform = `translateY(${(1 - p) * 110}%)`;
+    });
+    // floating sweets: gentle bob + parallax
+    floats.forEach(el => {
+      const [par, ph, sp, rot] = fparams[el.dataset.f];
+      const bob = Math.sin(t * sp + ph) * 10;
+      const inp = reduce ? 1 : ease(clamp((t - 0.5 - ph * 0.08) / 0.9, 0, 1));
+      el.style.transform = `translate3d(0,${-y * par + bob + (1 - inp) * 60}px,0) rotate(${Math.sin(t * 0.6 + ph) * rot + (el.classList.contains("katli") ? 45 : 0)}deg) scale(${0.6 + 0.4 * inp})`;
+      el.style.opacity = inp;
+    });
+    cta.style.transform = `translateY(${Math.sin(t * 2) * 1.5}px)`;
+    navbg.style.opacity = clamp(y / 120, 0, 1);
+
+    // marquee
+    track.style.transform = `translateX(${-((t * 40 + y * 0.35) % (track.scrollWidth / 4))}px)`;
+
+    // jalebi draws itself
+    const jpg = pinProgress(jal);
+    const dp = clamp(jpg / 0.8, 0, 1);
+    const off = JL * (1 - ease(dp));
+    jp.style.strokeDashoffset = off; js.style.strokeDashoffset = off; jsh.style.strokeDashoffset = off;
+    const mins = Math.round(dp * 35);
+    clock.textContent = `07:${String(mins).padStart(2, "0")} AM · fresh batch`;
+
+    // stacking cards: each card shrinks a little as the next one slides over it
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      let s = 1, b = 1;
+      if (next) {
+        const nr = next.getBoundingClientRect(), cr = c.getBoundingClientRect();
+        const p = clamp(1 - (nr.top - cr.top) / cr.height, 0, 1);
+        s = 1 - p * 0.08; b = 1 - p * 0.25;
+      }
+      c.style.transform = `scale(${s})`;
+      c.style.filter = `brightness(${b})`;
+    });
+    sheens.forEach((el, i) => { el.style.backgroundPosition = `${(t * 30 + i * 17) % 220}% 50%`; });
+
+    // festive boxes slide sideways while pinned
+    const bp = pinProgress(boxes);
+    const maxX = strip.scrollWidth - innerWidth + 22;
+    strip.style.transform = `translate3d(${-ease(bp) * Math.max(0, maxX)}px,0,0)`;
+
+    // order steps: rail fills, steps light up
+    const sr = rail.parentElement.getBoundingClientRect();
+    const sp = clamp((innerHeight * 0.7 - sr.top) / sr.height, 0, 1);
+    rail.style.height = (sp * 100) + "%";
+    steps.forEach((s, i) => s.classList.toggle("on", sp > (i / steps.length) + 0.05));
+  }
+
+  function loop() {
+    if (wheeling) {
+      current += (target - current) * 0.09;
+      if (Math.abs(target - current) < 0.5) { current = target; wheeling = false; }
+      scrollTo(0, current);
+    }
+    render();
+    requestAnimationFrame(loop);
+  }
+  // Recorder hooks: freeze the clock and render one exact frame.
+  window.__frame = (t, y) => { window.__t = t; scrollTo(0, y); render(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(loop));
+  else requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
