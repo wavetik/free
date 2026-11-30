@@ -7,6 +7,8 @@ Live site: **https://wavetik.github.io/free/**
 | What | Live | Files |
 |---|---|---|
 | Mithai shop demo website (fictional brand "Gur & Ghee") | [mithai.html](https://wavetik.github.io/free/mithai.html) · [before version](https://wavetik.github.io/free/mithai-before.html) | `mithai.html`, `mithai-before.html` |
+| AI follow-up message: prompt + real AI output | [ai-followup.html](https://wavetik.github.io/free/ai-followup.html) | `ai-followup.html` |
+| Business Prompts Pack (free 3-page PDF, 4 prompts with real outputs) | [PDF](https://wavetik.github.io/free/prompts-pack.pdf) · [online](https://wavetik.github.io/free/prompts-pack.html) | `prompts-pack.html`, `prompts-pack.pdf` |
 | Website Brief (free 2-page PDF) | [PDF](https://wavetik.github.io/free/website-brief.pdf) · [online](https://wavetik.github.io/free/website-brief.html) | `website-brief.html`, `website-brief.pdf` |
 
 ## Mithai demo: how it works
@@ -20,6 +22,10 @@ Plain HTML, CSS and JavaScript, no framework and no build step.
 - `window.__frame(t, y)` renders one exact frame (fixed time and scroll position). We use it to record the reel frame by frame.
 
 The brand, prices and copy are fictional examples. The WhatsApp button in the demo goes nowhere on purpose.
+
+## AI pages
+
+The outputs shown were produced by an AI model (Claude) from the exact prompt on the page and are shown unedited. Businesses and people in the examples are fictional. `window.__frame(t, y)` renders the typing animation at an exact time for frame-by-frame reel recording.
 
 ## Licence
 

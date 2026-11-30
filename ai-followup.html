@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI se follow-up message: prompt + asli output — Wavetik Free</title>
+<meta name="description" content="Quotation bheja aur customer chup? Ye prompt copy karo. Saath mein AI ka asli, bina edit output. Free from Wavetik.">
+<meta name="theme-color" content="#2b1a12">
+<style>
+@font-face{font-family:"Fraunces";src:url("fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:#fbf3e4;color:#2b1a12;font-family:"Inter",system-ui,sans-serif;line-height:1.45}
+.serif{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144}
+.wrap{max-width:560px;margin:0 auto}
+section{min-height:100vh;padding:92px 20px 40px;display:flex;flex-direction:column;gap:14px}
+.ribbon{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#2b1a12;color:#fbf3e4;font-size:12px;font-weight:600;text-align:center;padding:7px 10px;letter-spacing:.02em}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e8891c;font-weight:700}
+h1{font-size:44px;line-height:.98;font-weight:500;letter-spacing:-.02em}
+h1 em{color:#e8891c}
+h2{font-size:32px;line-height:1.02;font-weight:500;letter-spacing:-.02em}
+h2 em{color:#e8891c}
+.sub{color:#6b5446;font-size:16px}
+/* chat (example) */
+.chat{background:#efe4d0;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:9px;border:1px solid #e2d2b5}
+.chat .hd{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.chat .av{width:34px;height:34px;border-radius:50%;background:#c9b18e;display:flex;align-items:center;justify-content:center;font-weight:800;color:#2b1a12}
+.chat .tag{margin-left:auto;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:#2b1a12;color:#fbf3e4;padding:3px 8px;border-radius:99px;font-weight:700}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px}
+.b.me{align-self:flex-end;background:#d9f2c9;border-bottom-right-radius:4px}
+.b small{display:block;text-align:right;font-size:11px;color:#58705a;margin-top:2px}
+.day{align-self:center;font-size:12px;background:#fff8ec;color:#6b5446;padding:3px 10px;border-radius:99px;font-weight:600}
+.silence{align-self:center;font-size:15px;color:#a0402a;font-weight:700}
+/* prompt + output */
+.lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.pbox{background:#2b1a12;color:#fbf3e4;border-radius:18px;padding:16px;font-size:17px;line-height:1.45;white-space:pre-wrap;min-height:360px}
+.pbox .lab{color:#ffb547}
+.obox{background:#eef4ea;border:1.5px solid #9cc38d;border-radius:18px;padding:16px;font-size:17.5px;line-height:1.5;white-space:pre-wrap;min-height:250px}
+.obox .lab{color:#1f6b3b}
+.ai{display:inline-block;background:#1f6b3b;color:#fff;border-radius:99px;padding:3px 9px;font-size:11px;letter-spacing:.06em}
+.cur{display:inline-block;width:9px;height:1.1em;vertical-align:-3px;background:currentColor;margin-left:1px}
+.hl{background:#ffb547;color:#2b1a12;border-radius:4px;padding:0 3px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:#e8891c;color:#2b1a12;font:800 17px "Inter",sans-serif;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .1s}
+.btn.dark{background:#2b1a12;color:#fbf3e4}
+.btn.done{background:#1f8f4e;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:13px;color:#6b5446}
+/* checklist */
+.checks{display:flex;flex-direction:column;gap:10px}
+.ck{display:flex;gap:12px;align-items:center;background:#fff8ec;border:1px solid #ecdcc0;border-radius:16px;padding:13px 14px;font-size:17px;font-weight:600}
+.ck i{flex:0 0 30px;height:30px;border-radius:50%;border:2.5px solid #c9b18e;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff;font-size:17px}
+.ck.on i{background:#1f8f4e;border-color:#1f8f4e}
+.pack{background:#2b1a12;color:#fbf3e4;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pack h3{font-size:26px;font-weight:500;line-height:1.05}
+.pack p{opacity:.85;font-size:15px}
+.foot{padding:10px 20px 70px;font-size:13px;color:#6b5446}
+.foot a{color:#2b1a12;font-weight:600}
+@media (prefers-reduced-motion:reduce){.cur{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Example by Wavetik · fictional business · output AI ka</div>
+<div class="wrap">
+
+<section id="hero">
+  <div class="eyebrow">AI se business chalao · #1</div>
+  <h1 class="serif">Quotation bheja,<br>customer <em>chup?</em></h1>
+  <div class="chat" id="chat">
+    <div class="hd"><div class="av">R</div>Rohit ji<span class="tag">Example</span></div>
+    <div class="day">Somvaar</div>
+    <div class="b me">Namaste Rohit ji, dining table ka quotation bhej raha hoon: ₹38,000 📄<small>11:42 ✓✓</small></div>
+    <div class="b me">Koi sawaal ho to batayein 🙏<small>11:43 ✓✓</small></div>
+    <div class="day">Guruvaar</div>
+    <div class="silence">3 din. Koi reply nahi. 😶</div>
+  </div>
+  <p class="sub">Ab kya likhein, ki pressure bhi na lage aur baat aage badhe? Ye prompt AI ko do 👇</p>
+</section>
+
+<section id="prompt">
+  <h2 class="serif">Ye <em>prompt</em> AI ko do</h2>
+  <div class="pbox"><div class="lab">Prompt <span>[brackets] badlo</span></div><span id="ptext"></span></div>
+  <div class="row"><button class="btn" id="copy1" type="button">📋 Prompt copy karo</button></div>
+  <p class="note">Kisi bhi AI chat tool mein paste karo. Rules wali line sabse zaroori hai.</p>
+</section>
+
+<section id="output">
+  <h2 class="serif">AI ka <em>asli</em> output</h2>
+  <div class="obox"><div class="lab">Output <span class="ai">AI (Claude) · bina edit</span></div><span id="otext"></span></div>
+  <p class="note">Ye prompt humne 30 Nov 2026 ko chalaya. Ek aur option bhi aaya:</p>
+  <div class="obox" style="min-height:0">Hello Rohit ji, Sharma Furniture se. Dining table ke quotation ke baare mein bas yaad dila rahe the. Budget ya design mein kuch badalna ho to bata dijiye, hum options bhej denge. Aapke liye baat karne ka kaunsa time theek rahega?</div>
+</section>
+
+<section id="check">
+  <h2 class="serif">Bhejne se <em>pehle</em> check</h2>
+  <div class="checks">
+    <div class="ck" data-i="0"><i>✓</i>Customer ka naam sahi hai</div>
+    <div class="ck" data-i="1"><i>✓</i>Product aur price sahi hai</div>
+    <div class="ck" data-i="2"><i>✓</i>Koi jhootha offer ya deadline nahi</div>
+    <div class="ck" data-i="3"><i>✓</i>Aapki zubaan jaisa lagta hai</div>
+  </div>
+  <div class="row"><button class="btn dark" id="copy2" type="button">📋 Prompt copy karo</button></div>
+  <div class="pack">
+    <div class="eyebrow">Free PDF · 3 pages</div>
+    <h3 class="serif">Business Prompts Pack</h3>
+    <p>4 prompts (follow-up, payment reminder, Google review reply, quotation), har ek ka asli AI output.</p>
+    <div class="row"><a class="btn" href="prompts-pack.pdf">PDF download</a><a class="btn dark" style="border:1.5px solid #fbf3e4" href="prompts-pack.html">Online padho</a></div>
+  </div>
+</section>
+</div>
+<p class="foot">Banaya <a href="https://www.instagram.com/official.wavetik/">Wavetik</a> ne. <a href="./">Aur free cheezein</a> · Code MIT: <a href="https://github.com/wavetik/free">github.com/wavetik/free</a>. Apne business ke liye follow-up system banwana hai? Instagram pe DM karo "BUILD".</p>
+
+<script>
+(() => {
+  const PROMPT = `Meri dukaan ke liye ek WhatsApp follow-up message likho.
+Business: [Sharma Furniture, Indore]
+Customer: [Rohit ji]
+Kya quote kiya: [6-seater sheesham dining table, ₹38,000], [3 din] pehle
+Customer ne abhi tak reply nahi kiya.
+Rules: Hinglish, polite, 60 words se kam, ek aasaan sawaal se khatam karo. Koi jhootha discount, "last stock" ya pressure wali line mat likhna.`;
+  const OUTPUT = `Namaste Rohit ji 🙏 Sharma Furniture se baat kar rahe hain. 3 din pehle aapko 6-seater sheesham dining table ka quotation bheja tha (₹38,000). Size ya finish ke baare mein koi sawaal ho to zaroor batayein. Kya aap is hafte showroom aakar table dekhna chahenge?`;
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const RULE = PROMPT.indexOf("Rules:");
+  // timing (seconds). Live page: driven by the clock once a section is in view. Reel: driven by __frame(t).
+  const T = Object.assign({ p0: 0.2, p1: 5.2, o0: 0.2, o1: 4.6, c0: 0.3, cStep: 0.55, hl: 99 }, window.__T || {});
+  const st = { p: null, o: null, c: null };
+  function typed(text, k, cut) {
+    const n = Math.round(text.length * Math.min(1, Math.max(0, k)));
+    const chars = Array.from(text); const s = chars.slice(0, n).join("");
+    return s;
+  }
+  function render(tp, to, tc, hl) {
+    const pk = (tp - T.p0) / (T.p1 - T.p0), ok = (to - T.o0) / (T.o1 - T.o0);
+    let ps = typed(PROMPT, pk);
+    let html = ps.length > RULE && hl ? esc(ps.slice(0, RULE)) + '<span class="hl">' + esc(ps.slice(RULE)) + "</span>" : esc(ps);
+    document.getElementById("ptext").innerHTML = html + (pk < 1 && pk > -0.5 ? '<span class="cur"></span>' : "");
+    const os = typed(OUTPUT, ok);
+    document.getElementById("otext").innerHTML = esc(os) + (ok < 1 && ok > -0.5 ? '<span class="cur"></span>' : "");
+    document.querySelectorAll(".ck").forEach(el => el.classList.toggle("on", tc >= T.c0 + T.cStep * +el.dataset.i));
+  }
+  // reel mode: one exact frame at time t (all clocks share t) and scroll y
+  window.__setT = o => Object.assign(T, o);
+  window.__frame = (t, y) => { window.__reel = true; scrollTo(0, y); render(t - (T.ps || 0), t - (T.os || 0), t - (T.cs || 0), t >= T.hl); };
+  // live mode
+  const seen = {};
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen[e.target.id]) seen[e.target.id] = performance.now(); }), { threshold: 0.35 });
+  ["prompt", "output", "check"].forEach(id => io.observe(document.getElementById(id)));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(now) {
+    if (window.__reel) return;
+    const el = id => reduce ? 99 : (seen[id] ? (now - seen[id]) / 1000 : -1);
+    render(el("prompt"), el("output"), el("check"), true);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  async function copy(btn) {
+    try { await navigator.clipboard.writeText(PROMPT); btn.textContent = "✓ Copy ho gaya"; }
+    catch (e) { btn.textContent = "Copy nahi hua: text select karke copy karo"; }
+    btn.classList.add("done"); setTimeout(() => { btn.textContent = "📋 Prompt copy karo"; btn.classList.remove("done"); }, 2200);
+  }
+  ["copy1", "copy2"].forEach(id => document.getElementById(id).addEventListener("click", e => copy(e.currentTarget)));
+})();
+</script>
+</body>
+</html>
