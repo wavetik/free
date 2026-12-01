@@ -9,6 +9,7 @@ Live site: **https://wavetik.github.io/free/**
 | Mithai shop demo website (fictional brand "Gur & Ghee") | [mithai.html](https://wavetik.github.io/free/mithai.html) · [before version](https://wavetik.github.io/free/mithai-before.html) | `mithai.html`, `mithai-before.html` |
 | AI follow-up message: prompt + real AI output | [ai-followup.html](https://wavetik.github.io/free/ai-followup.html) | `ai-followup.html` |
 | Business Prompts Pack (free 3-page PDF, 4 prompts with real outputs) | [PDF](https://wavetik.github.io/free/prompts-pack.pdf) · [online](https://wavetik.github.io/free/prompts-pack.html) | `prompts-pack.html`, `prompts-pack.pdf` |
+| Order System Checklist (distributors: voice note to written orders, what an order app needs) | [order-checklist.html](https://wavetik.github.io/free/order-checklist.html) | `order-checklist.html` |
 | Website Brief (free 2-page PDF) | [PDF](https://wavetik.github.io/free/website-brief.pdf) · [online](https://wavetik.github.io/free/website-brief.html) | `website-brief.html`, `website-brief.pdf` |
 
 ## Mithai demo: how it works
