@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching institute system: live demo (Vidya Classes, fictional) · Wavetik Free</title>
+<meta name="description" content="Agar main aaj ek coaching institute ka system banata: online admission, fees reminder with UPI link, attendance alert, result by roll number, notice to all parents. A working demo by Wavetik. Fictional institute.">
+<meta name="theme-color" content="#195de4">
+<style>
+@font-face{font-family:"Inter";src:url("inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f3f5fb;--ink:#0f172a;--mut:#5b6478;--acc:#195de4;--acc2:#29b6f8;--ok:#16a34a;--bad:#dc2626;--card:#fff;--line:#e3e8f3;--wa:#dcf8c6}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.35;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto}
+.bar{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;padding:12px 16px 10px;display:flex;align-items:center;gap:10px}
+.bar .lg{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--acc);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.bar b{font-size:18px;font-weight:800;display:block;line-height:1.1}
+.bar small{font-size:12px;opacity:.9;font-weight:600}
+.ribbon{background:#0f172a;color:#fff;font-size:11.5px;font-weight:700;text-align:center;padding:5px 8px;letter-spacing:.02em}
+section{height:760px;padding:16px 16px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative}
+.eye{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.ex{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff4d6;color:#8a5a00;border-radius:99px;padding:2px 8px;vertical-align:middle}
+/* dashboard */
+.big{font-size:44px;font-weight:900;letter-spacing:-.02em;color:var(--bad);font-variant-numeric:tabular-nums;line-height:1.05}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi b{display:block;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut);font-weight:600}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.menu a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none}
+.menu a i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+/* forms */
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:600 17px "Inter",sans-serif;color:var(--ink);background:#fff;min-height:44px}
+.in.f{border-color:var(--acc);box-shadow:0 0 0 3px rgba(25,93,228,.15)}
+.fld{margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;background:var(--acc);color:#fff;font:800 17px "Inter",sans-serif;padding:13px 16px;cursor:pointer;transition:transform .1s}
+.btn.press{transform:scale(.96);filter:brightness(.92)}
+.btn.done{background:var(--ok)}
+/* whatsapp preview */
+.wa{background:#e9e2d6;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;transform-origin:50% 0}
+.wa .h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#075e54}
+.wa .h i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.wa .m{align-self:flex-start;max-width:92%;background:#fff;border-radius:12px;border-top-left-radius:3px;padding:9px 11px;font-size:15.5px;line-height:1.38}
+.wa .m small{display:block;text-align:right;font-size:10.5px;color:#7a8;margin-top:2px}
+.wa .pay{display:block;margin-top:7px;text-align:center;background:#195de4;color:#fff;border-radius:10px;padding:8px;font-weight:800;font-size:15px}
+.wa .note{font-size:10.5px;color:#6b6152;text-align:center;font-weight:600}
+/* lists */
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:600}
+.row:last-child{border-bottom:0}
+.av{flex:0 0 34px;height:34px;border-radius:50%;background:#e6edff;color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.row .amt{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.chip{font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.chip.p{background:#fde8e8;color:var(--bad)}
+.chip.s{background:#e6edff;color:var(--acc)}
+.chip.ok{background:#dcfce7;color:var(--ok)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 10px;font-size:15px;font-weight:700;cursor:pointer;user-select:none}
+.st em{margin-left:auto;font-style:normal;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;background:#dcfce7;color:var(--ok)}
+.st.ab{border-color:#f5b4b4;background:#fff6f6}
+.st.ab em{background:var(--bad);color:#fff}
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:16px;font-weight:600}
+.res b{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.res .tot{border-top:1.5px dashed var(--line);padding-top:8px;font-weight:900;font-size:18px}
+.bar2{height:12px;border-radius:99px;background:#e3e8f3;overflow:hidden}
+.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),#4ade80)}
+textarea.in{min-height:84px;resize:none;line-height:1.35}
+.cur{display:inline-block;width:2px;height:1em;background:var(--acc);vertical-align:-2px;margin-left:1px}
+.hide{opacity:0}
+footer{padding:22px 16px 40px;font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:10px}
+footer a{color:var(--acc);font-weight:700}
+footer .cta{background:#0f172a;color:#fff;border-radius:18px;padding:16px}
+footer .cta b{display:block;font-size:19px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+<header style="position:sticky;top:0;z-index:5"><div class="bar"><div class="lg">V</div><div><b>Vidya Classes</b><small>Owner app · Demo</small></div></div>
+<div class="ribbon">Demo website by Wavetik · fictional brand</div></header>
+
+<section id="s0">
+  <div class="eye">Aaj ka hisaab</div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;color:var(--mut)">Fees pending (is mahine) <span class="ex">Example</span></div>
+    <div class="big" id="pend">₹0</div>
+    <div style="font-size:14px;font-weight:600;color:var(--mut)"><b id="pendN" style="color:var(--ink)">0</b> students · reminder abhi tak haath se</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>186</b><span>Students</span></div>
+    <div class="kpi"><b style="color:var(--bad)">12</b><span>Aaj absent</span></div>
+    <div class="kpi"><b>5</b><span>Nayi enquiry</span></div>
+    <div class="kpi"><b>3</b><span>Test is hafte</span></div>
+  </div>
+  <div class="menu">
+    <a href="#s1"><i>📝</i>Admission</a><a href="#s2"><i>💸</i>Fees</a><a href="#s3"><i>✅</i>Attendance</a>
+    <a href="#s4"><i>📊</i>Result</a><a href="#s5"><i>📢</i>Notice</a><a href="coaching-checklist.html"><i>📋</i>Checklist</a>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="eye">01 · Online admission</div>
+  <div class="card">
+    <div class="fld"><label>Student ka naam</label><div class="in" id="a1"></div></div>
+    <div class="fld"><label>Class / batch</label><div class="in" id="a2"></div></div>
+    <div class="fld"><label>Parent ka WhatsApp</label><div class="in" id="a3"></div></div>
+    <button class="btn" id="aB" type="button">Admission submit karo</button>
+  </div>
+  <div class="wa" id="aW"><div class="h"><i>✓</i>WhatsApp · Parent ko</div>
+    <div class="m">✅ Admission confirm: <b>Aarav Sharma</b>, Class 10 (Science), batch 4–6 PM. Welcome! Timetable kal subah bhejenge. – Vidya Classes<small>4:12 PM ✓✓</small></div>
+    <div class="note">Preview · demo se koi message nahi jaata</div></div>
+</section>
+
+<section id="s2">
+  <div class="eye">02 · Fees reminder + UPI link</div>
+  <div class="card" style="padding:6px 14px">
+    <div class="row"><div class="av">AS</div>Aarav S.<span class="amt">₹4,500</span><span class="chip p" data-c="0">Pending</span></div>
+    <div class="row"><div class="av">RK</div>Riya K.<span class="amt">₹4,500</span><span class="chip p" data-c="1">Pending</span></div>
+    <div class="row"><div class="av">MJ</div>Manav J.<span class="amt">₹3,000</span><span class="chip p" data-c="2">Pending</span></div>
+  </div>
+  <button class="btn" id="fB" type="button">Sabko reminder bhejo</button>
+  <div class="wa" id="fW"><div class="h"><i>₹</i>WhatsApp · Aarav ke parent</div>
+    <div class="m">Namaste 🙏 Aarav ki December fees <b>₹4,500</b> baaki hai. Neeche link se UPI pe pay kar sakte hain.<span class="pay">Pay ₹4,500 (UPI)</span><small>9:00 AM ✓✓</small></div>
+    <div class="note">Preview · demo mein payment link nakli hai</div></div>
+</section>
+
+<section id="s3">
+  <div class="eye">03 · Attendance · 4 PM batch</div>
+  <div class="grid" id="att">
+    <div class="st" data-i="0">Aarav<em>P</em></div><div class="st" data-i="1">Riya<em>P</em></div>
+    <div class="st" data-i="2">Manav<em>P</em></div><div class="st" data-i="3">Sana<em>P</em></div>
+    <div class="st" data-i="4">Kabir<em>P</em></div><div class="st" data-i="5">Ishita<em>P</em></div>
+  </div>
+  <button class="btn" id="tB" type="button">Attendance save karo</button>
+  <div class="wa" id="tW"><div class="h"><i>!</i>WhatsApp · Riya ke parent</div>
+    <div class="m">🔔 Riya aaj 4 PM batch mein <b>absent</b> hai. Koi wajah ho to reply karein. – Vidya Classes<small>4:10 PM ✓✓</small></div>
+    <div class="note">Preview · demo se koi message nahi jaata</div></div>
+</section>
+
+<section id="s4">
+  <div class="eye">04 · Test result</div>
+  <div class="card">
+    <div class="fld"><label>Roll number daalo</label><div class="in" id="r1"></div></div>
+    <button class="btn" id="rB" type="button">Result dekho</button>
+  </div>
+  <div class="card" id="rC">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:17px">Aarav Sharma · Roll 1042</b><span class="chip s">Unit Test 3</span></div>
+    <div class="res">
+      <span>Physics</span><b>42 / 50</b>
+      <span>Chemistry</span><b>38 / 50</b>
+      <span>Maths</span><b>47 / 50</b>
+      <span class="tot">Total</span><b class="tot">127 / 150</b>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="eye">05 · Notice · sab parents ko</div>
+  <div class="card">
+    <div class="fld"><label>Notice</label><textarea class="in" id="n1" readonly></textarea></div>
+    <div class="fld"><label>Kisko</label><div class="in">Sab parents (186)</div></div>
+    <button class="btn" id="nB" type="button">Notice bhejo</button>
+  </div>
+  <div class="card" id="nC">
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:8px"><span>Bheja ja raha hai</span><span id="nN">0 / 186</span></div>
+    <div class="bar2"><i id="nP"></i></div>
+    <div style="font-size:12px;color:var(--mut);margin-top:8px;font-weight:600">Demo · koi message nahi jaata</div>
+  </div>
+</section>
+
+<footer>
+  <div class="cta"><b>Ye demo Wavetik ne banaya hai.</b>Vidya Classes ek fictional institute hai; naam, numbers aur messages example hain. Aapke coaching ke liye aisa system chahiye? Instagram pe <b style="display:inline">@official.wavetik</b> ko DM karo: BUILD (free 30-min call).</div>
+  <div>📋 <a href="coaching-checklist.html">Coaching system checklist (free)</a></div>
+  <div>Code free hai (MIT): <a href="https://github.com/wavetik/free">github.com/wavetik/free</a> · <a href="./">Sab free resources</a></div>
+</footer>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const win = (t, a, b) => cl((t - a) / (b - a));
+  const ease = k => 1 - Math.pow(1 - k, 3);
+  const typed = (s, k) => Array.from(s).slice(0, Math.round(Array.from(s).length * cl(k))).join("");
+  const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+  const fld = (el, text, k, focus) => { el.innerHTML = typed(text, k).replace(/&/g, "&amp;") + (focus && k < 1 ? '<span class="cur"></span>' : ""); el.classList.toggle("f", !!focus); };
+  const pop = (el, k) => { const e = ease(k); el.style.opacity = cl(k * 3); el.style.transform = `translateY(${(1 - e) * 16}px) scale(${0.94 + 0.06 * e})`; };
+  const press = (b, t, t0, doneTxt, baseTxt) => { b.classList.toggle("press", t >= t0 && t < t0 + 0.18); const d = t >= t0 + 0.15; b.classList.toggle("done", d); b.textContent = d ? doneTxt : baseTxt; };
+  // each feature is drawn from its own clock t (seconds since the feature started)
+  const F = {
+    s0(t) { const k = ease(win(t, 0.2, 3.2)); $("pend").textContent = inr(240000 * k); $("pendN").textContent = Math.round(38 * k); },
+    s1(t) {
+      fld($("a1"), "Aarav Sharma", win(t, 0.1, 0.9), t < 0.95);
+      fld($("a2"), "Class 10 (Science) · 4–6 PM", win(t, 1.0, 1.7), t >= 0.95 && t < 1.75);
+      fld($("a3"), "+91 9XXXX XXXXX", win(t, 1.8, 2.4), t >= 1.75 && t < 2.45);
+      press($("aB"), t, 2.6, "✓ Admission ho gaya", "Admission submit karo");
+      pop($("aW"), win(t, 2.9, 3.4));
+    },
+    s2(t) {
+      press($("fB"), t, 0.5, "✓ 3 reminders bhej diye", "Sabko reminder bhejo");
+      document.querySelectorAll("#s2 .chip").forEach(c => { const i = +c.dataset.c; const sent = t >= 0.7 + i * 0.15; const paid = i === 0 && t >= 3.0;
+        c.className = "chip " + (paid ? "ok" : sent ? "s" : "p"); c.textContent = paid ? "Paid ✓" : sent ? "Reminder ✓" : "Pending"; });
+      pop($("fW"), win(t, 0.9, 1.4));
+      const pay = $("fW").querySelector(".pay"); pay.style.background = t >= 2.6 ? "#16a34a" : ""; pay.textContent = t >= 2.6 ? "✓ ₹4,500 paid" : "Pay ₹4,500 (UPI)";
+    },
+    s3(t) {
+      document.querySelectorAll("#att .st").forEach(s => { const ab = +s.dataset.i === 1 ? t >= 0.6 : s.dataset.ab === "1"; s.classList.toggle("ab", ab); s.querySelector("em").textContent = ab ? "A" : "P"; });
+      press($("tB"), t, 1.3, "✓ Save · 1 alert gaya", "Attendance save karo");
+      pop($("tW"), win(t, 1.6, 2.1));
+    },
+    s4(t) {
+      fld($("r1"), "1042", win(t, 0.1, 0.7), t < 0.8);
+      press($("rB"), t, 0.9, "✓ Result mil gaya", "Result dekho");
+      pop($("rC"), win(t, 1.15, 1.65));
+    },
+    s5(t) {
+      const n = $("n1"), msg = "Kal (Ravivaar) Class 10 ki extra class 10–12 baje. Notes saath laayein.";
+      n.value = typed(msg, win(t, 0.1, 1.6)); n.classList.toggle("f", t < 1.7);
+      press($("nB"), t, 1.9, "✓ Notice bhej diya", "Notice bhejo");
+      pop($("nC"), win(t, 2.1, 2.4));
+      const k = ease(win(t, 2.3, 3.6)); $("nN").textContent = Math.round(186 * k) + " / 186"; $("nP").style.width = (100 * k) + "%";
+    }
+  };
+  const ids = Object.keys(F);
+  // reel mode: __setT({s1: start, ...}) sets when each feature's clock starts; __frame(t, y) draws one exact frame
+  const S = { s0: 0, s1: 0, s2: 0, s3: 0, s4: 0, s5: 0 };
+  window.__setT = o => Object.assign(S, o);
+  window.__top = id => $(id).offsetTop;
+  window.__frame = (t, y) => { window.__reel = true; scrollTo(0, y); ids.forEach(id => F[id](t - S[id])); };
+  // live mode: a feature plays when it scrolls into view; tap the button to replay it
+  const start = {}; const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && start[e.target.id] == null) start[e.target.id] = performance.now(); }), { threshold: 0.4 });
+  ids.forEach(id => io.observe($(id)));
+  ["aB", "fB", "tB", "rB", "nB"].forEach((b, i) => $(b).addEventListener("click", () => { start[ids[i + 1]] = performance.now() - 2000 * 0 - (reduce ? 1e6 : 0); }));
+  function loop(now) {
+    if (window.__reel) return;
+    ids.forEach(id => F[id](start[id] == null ? -1 : reduce ? 99 : (now - start[id]) / 1000));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching System Checklist — free from Wavetik</title>
+<meta name="description" content="Free checklist for coaching institute owners: 6 things to set up this week without software, and what a coaching system (admission, fees, attendance, results, notices) must have.">
+<meta name="theme-color" content="#2b1a12">
+<style>
+@font-face{font-family:"Fraunces";src:url("fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fbf3e4;color:#2b1a12;font-family:"Inter",system-ui,sans-serif;line-height:1.5}
+.serif{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6b5446}
+.eyebrow a{color:#6b5446}
+h1{font-size:clamp(34px,8.5vw,58px);line-height:1;font-weight:500;letter-spacing:-.02em;margin:12px 0 14px}
+h1 em{color:#e8891c}
+.lead{font-size:16px;color:#6b5446}
+h2{font-size:26px;font-weight:500;margin:34px 0 4px;line-height:1.1}
+.sub{color:#6b5446;font-size:14.5px;margin-bottom:12px}
+ol.list{list-style:none;counter-reset:n;display:grid;gap:10px}
+ol.list li{counter-increment:n;background:#fff8ec;border:1px solid #ecdcc0;border-radius:16px;padding:14px 14px 14px 54px;position:relative;font-size:15px}
+ol.list li:before{content:counter(n);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:#2b1a12;color:#fbf3e4;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+ol.list li b{display:block;font-size:16px;margin-bottom:2px}
+ol.list li span{color:#6b5446}
+.tpl{background:#2b1a12;color:#fbf3e4;border-radius:16px;padding:16px;margin-top:12px;font-size:15px}
+.tpl pre{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;font-size:14px;line-height:1.55;margin:8px 0 12px}
+.tpl button{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:#e8891c;color:#2b1a12;cursor:pointer}
+.note{background:#f5e7cf;border-radius:14px;padding:14px;margin-top:26px;font-size:14px;color:#4a3427}
+.foot{margin-top:30px;font-size:14px;color:#6b5446}
+.foot a{color:#2b1a12;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><a href="./">Wavetik Free</a> · coaching institutes</div>
+  <h1 class="serif">Coaching System Checklist: <em>fees, attendance, result, notice.</em></h1>
+  <p class="lead">Fees ka hisaab register mein, reminder haath se, absent bachche ka pata parent ko shaam ko? Pehle bina software ke 6 kaam is hafte, phir ek coaching system mein kya hona chahiye. Saath mein live demo: <a href="coaching.html">Vidya Classes (fictional)</a>.</p>
+
+  <h2 class="serif">Bina software ke: is hafte ke 6 kaam</h2>
+  <p class="sub">Inme se koi bhi kaam ke liye paisa nahi lagta. Ye ho gaye to system banwana bhi aasaan aur sasta hota hai.</p>
+  <ol class="list">
+    <li><b>Ek hi fees sheet</b><span>Har student ki ek row: naam, batch, parent ka number, total fees, installment ki tareekh, kitna mila, kitna baaki. Register aur 3 alag Excel nahi, ek sheet.</span></li>
+    <li><b>Parent ka sahi WhatsApp number, admission ke din</b><span>Form mein parent ka number alag field mein lo (student ka nahi). Galat number = reminder, alert aur notice sab bekaar.</span></li>
+    <li><b>Due date se pehle reminder, ek fixed din</b><span>Har mahine ek din tay karo (jaise 1 tareekh) jab saare pending parents ko ek hi tarah ka polite message jaaye. Message ka format ek baar likh ke save kar lo.</span></li>
+    <li><b>Attendance roz, usi class mein</b><span>Attendance shaam ko yaad se nahi, class shuru hote hi lo. Absent bachche ke parent ko usi din message: baad mein bataoge to kaam ka nahi.</span></li>
+    <li><b>Roll number se result</b><span>Har test ka result ek format mein: roll number, naam, subject-wise marks, total. Parent roll number se dhoondh sake, poori list group mein daalne ki zaroorat nahi (bachchon ki privacy).</span></li>
+    <li><b>Notice ka ek channel</b><span>Chhutti, extra class, test: sab ek hi jagah se jaaye (jaise WhatsApp Broadcast list ya ek official group), aur har notice mein tareekh aur batch likho.</span></li>
+  </ol>
+
+  <h2 class="serif">Coaching system mein ye hona chahiye</h2>
+  <p class="sub">Koi bhi developer ya software le rahe ho, demo mein ye 8 cheezein chala ke dekho.</p>
+  <ol class="list">
+    <li><b>Online admission form</b><span>Student + parent details, batch choose, aur submit hote hi parent ko confirmation.</span></li>
+    <li><b>Fees ledger with installments</b><span>Partial payment, discount, receipt number, aur "kis ka kitna baaki" ek click mein.</span></li>
+    <li><b>Automatic fees reminder + payment link</b><span>Payment gateway ka UPI link message mein; pay hote hi status khud "Paid" ho. WhatsApp pe automatic messages ke liye WhatsApp Business Platform (API) aur Meta se approved message templates chahiye: developer se poochho ye kaun set up karega.</span></li>
+    <li><b>Attendance → parent alert</b><span>Teacher phone se attendance le, absent pe parent ko usi waqt message.</span></li>
+    <li><b>Result by roll number</b><span>Marks upload ek sheet se, parent sirf apne bachche ka result dekhe.</span></li>
+    <li><b>Notice to all / ek batch</b><span>Ek notice, sahi parents tak, aur kitno tak pahuncha ye dikhe.</span></li>
+    <li><b>Owner dashboard</b><span>Aaj ki fees, pending, absent, nayi enquiry: ek screen pe.</span></li>
+    <li><b>Data aur code aapke naam</b><span>Domain, server login, database ka backup aur source code aapke account mein. Staff ka access role ke hisaab se (teacher ko fees nahi dikhni chahiye).</span></li>
+  </ol>
+
+  <div class="note">Ye checklist Wavetik ne coaching owners ke liye likhi hai. Demo "Vidya Classes" fictional hai; naam, numbers aur messages example hain, aur demo se koi message ya payment nahi jaata. Live demo: <a href="coaching.html">coaching demo</a>.</div>
+  <p class="foot">Banaya <a href="https://www.instagram.com/official.wavetik/">Wavetik</a> ne (custom websites, apps, software aur AI automation, India). Apne coaching ke liye aisa system chahiye? Instagram pe DM karo "BUILD" (free 30-min call). · <a href="./">Sab free resources</a> · Code (MIT): <a href="https://github.com/wavetik/free">github.com/wavetik/free</a></p>
+</div>
+</body>
+</html>
